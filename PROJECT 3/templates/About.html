@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Nutriguide</title>
+</head>
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #dddee0 0%, #5086db 100%);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #455497 0%, #894bc7 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .about-hero {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .about-hero h1 {
+            font-size: 3rem;
+            color: #2d3748;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .about-hero p {
+            font-size: 1.3rem;
+            color: #4a5568;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Main Content Sections */
+        .content-section {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .section-card h2 {
+            font-size: 2rem;
+            color: #2d3748;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-card h3 {
+            font-size: 1.5rem;
+            color: #667eea;
+            margin: 2rem 0 1rem;
+        }
+
+        .section-card p {
+            color: #4a5568;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .section-icon {
+            font-size: 2.5rem;
+        }
+
+        /* Mission, Vision, Values Grid */
+        .mvv-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .mvv-card {
+            background: linear-gradient(135deg, #f0f4ff 0%, #e8ebff 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .mvv-card h4 {
+            font-size: 1.3rem;
+            color: #2d3748;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .mvv-card p {
+            color: #4a5568;
+            font-size: 1rem;
+        }
+
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .team-member {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .team-member:hover {
+            transform: translateY(-5px);
+        }
+
+        .member-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin: 0 auto 1rem;
+            color: white;
+        }
+
+        .member-name {
+            font-size: 1.3rem;
+            color: #2d3748;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .member-role {
+            color: #667eea;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .member-bio {
+            color: #4a5568;
+            font-size: 0.95rem;
+        }
+
+        /* Statistics Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline-item {
+            padding: 2rem 2rem 2rem 4rem;
+            position: relative;
+            border-left: 3px solid #1f3ab3;
+            margin-bottom: 2rem;
+        }
+
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -12px;
+            top: 2rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #3d4fa0;
+            border: 3px solid white;
+        }
+
+        .timeline-year {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #5162aa;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            color: #2b384e;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-description {
+            color: #2b3649;
+        }
+
+        /* Contact CTA */
+        .contact-cta {
+            background: linear-gradient(135deg, #445dcf 0%, #552b7f 100%);
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .contact-cta h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-cta p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            background: white;
+            color: #252a3e;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(54, 43, 43, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: #0d0d0d;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: rgb(18, 17, 17);
+            text-decoration: none;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: #2044e1;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .about-hero h1 {
+                font-size: 2rem;
+            }
+
+            .about-hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-card {
+                padding: 2rem;
+            }
+
+            .section-card h2 {
+                font-size: 1.5rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+    </style>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="nutriguide-connected.html" class="logo">
+                <span>🥗</span>
+                <span>Nutriguide</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="FEATURES.html">Features</a></li>
+                <li><a href="search.html">Search</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="about-hero">
+        <h1>About Nutriguide</h1>
+      <h3> <p>Empowering individuals to make informed nutrition choices through technology, science, and compassionate guidance.</p></h3>
+    </section>
+
+    <!-- Our Story -->
+    <div class="content-section">
+        <div class="section-card">
+            <h2><span class="section-icon">📖</span> Our Story</h2>
+            <p>Nutriguide was born from a simple observation: despite the abundance of nutrition information available today, people struggle to make healthy food choices that fit their individual needs and lifestyles.</p>
+            <p>Founded in 2025, our team of nutritionists, developers, and health enthusiasts came together with a shared vision—to create a platform that demystifies nutrition and makes healthy eating accessible to everyone, regardless of their background or dietary expertise.</p>
+            <p>We believe that good nutrition shouldn't be complicated. By combining cutting-edge technology with evidence-based nutritional science, we've built a tool that provides personalized, actionable guidance to help you achieve your health goals.</p>
+        </div>
+    </div>
+
+    <!-- Mission, Vision, Values -->
+    <div class="content-section">
+        <div class="section-card">
+            <h2><span class="section-icon">🎯</span> Our Mission, Vision & Values</h2>
+            <div class="mvv-grid">
+                <div class="mvv-card">
+                    <h4>🚀 Mission</h4>
+                    <p>To provide accessible, accurate, and personalized nutrition information that empowers individuals to make healthier food choices and improve their overall well-being.</p>
+                </div>
+                <div class="mvv-card">
+                    <h4>👁 Vision</h4>
+                    <p>A world where everyone has the knowledge and tools to nourish their body optimally, leading to healthier, happier lives across all communities.</p>
+                </div>
+                <div class="mvv-card">
+                    <h4>💎 Values</h4>
+                    <p><strong>Accuracy:</strong> Evidence-based information<br>
+                       <strong>Accessibility:</strong> Simple and user-friendly<br>
+                       <strong>Personalization:</strong> Tailored to your needs<br>
+                       <strong>Transparency:</strong> Clear and honest guidance</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- What We Do -->
+    <div class="content-section">
+        <div class="section-card">
+            <h2><span class="section-icon">💡</span> What We Do</h2>
+            <h3>Comprehensive Food Database</h3>
+            <p>Access detailed nutritional information for thousands of foods, from fresh produce to packaged products. Our database is constantly updated to ensure accuracy and relevance.</p>
+            
+            <h3>Personalized Nutrition Tracking</h3>
+            <p>Monitor your daily intake and receive insights tailored to your specific health goals, dietary restrictions, and lifestyle preferences.</p>
+            
+            <h3>Smart Meal Planning</h3>
+            <p>Get customized meal suggestions that balance nutrition, taste, and convenience while meeting your caloric and macronutrient targets.</p>
+            
+            <h3>Educational Resources</h3>
+            <p>Learn about nutrition through our curated content, helping you understand not just what to eat, but why it matters for your health.</p>
+        </div>
+    </div>
+
+    <!-- Statistics -->
+    <div class="content-section">
+        <div class="section-card">
+            <h2><span class="section-icon">📊</span> Nutriguide by the Numbers</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">50K+</div>
+                    <div class="stat-label">Foods in Database</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">10K+</div>
+                    <div class="stat-label">Active Users</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100K+</div>
+                    <div class="stat-label">Meals Tracked</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">User Satisfaction</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Team -->
+    <div class="content-section">
+        <div class="section-card">
+            <h2><span class="section-icon">👥</span> Meet Our Team</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-avatar">👩‍🔬</div>
+                    <div class="member-name">Dr. Hansika</div>
+                    <div class="member-name">📞 6302947116</div>
+                    <div class="member-role">Founder and Nutrition Expert</div>
+                    <div class="member-bio">Dedicated to helping individuals achieve lasting wellness and balanced lifestyles.</div>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">🧑‍💼</div>
+                    <div class="member-name">Anish </div>
+                    <div class="member-name">📞 7672062682</div>
+                    <div class="member-role">Product Manager</div>
+                    <div class="member-bio">User experience advocate with a background in health tech and wellness platforms.</div>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">👩‍⚕</div>
+                    <div class="member-name">Dr. Ramya Reddy</div>
+                    <div class="member-name">📞 7981229226</div>
+                    <div class="member-role">Chief Nutritionist</div>
+                    <div class="member-bio">Registered dietitian with 15+ years of experience in clinical nutrition and public health.</div>
+                </div>
+                 <div class="team-member">
+                    <div class="member-avatar">🧑‍💼</div>
+                    <div class="member-name">V . Bharath</div>
+                     <div class="member-name">📞 8008195727</div>
+                    <div class="member-role">Research Scientist</div>
+                    <div class="member-bio">PhD in Nutritional Sciences, specializing in personalized nutrition and metabolic health.</div>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">👨‍💻</div>
+                    <div class="member-name">K. Sampath Kumar</div>
+                    <div class="member-name">📞 6300837153</div>
+                    <div class="member-role">Lead Developer</div>
+                    <div class="member-bio">Full-stack engineer passionate about building health tech solutions that make a difference.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Journey Timeline -->
+    <div class="content-section">
+        <div class="section-card">
+            <h2><span class="section-icon">📅</span> Our Journey</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">2025</div>
+                    <div class="timeline-title">Nutriguide Launches</div>
+                    <div class="timeline-description">Official launch of Nutriguide platform with core features including food search and nutrition tracking.</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">Q2 2025</div>
+                    <div class="timeline-title">Reached 5,000 Users</div>
+                    <div class="timeline-description">Community milestone as thousands of users trust Nutriguide for their nutrition journey.</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">Q3 2025</div>
+                    <div class="timeline-title">AI Meal Planner Release</div>
+                    <div class="timeline-description">Introduction of intelligent meal planning features powered by machine learning.</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">Q4 2025</div>
+                    <div class="timeline-title">Mobile App Launch (Coming Soon)</div>
+                    <div class="timeline-description">Expanding accessibility with native iOS and Android applications.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   
+    </div>
+
+    <!-- Footer -->
+    <footer>
+       
+        <p>Empowering healthier lives through better nutrition.</p>
+        <div class="social-links">
+            <a href="#+
+            " title="Facebook">📘</a>
+            <a href="#" title="Twitter">🐦</a>
+            <a href="#" title="Instagram">📷</a>
+            <a href="#" title="Email">📧</a>
+        </div>
+    </footer>
+</body>
+</html>

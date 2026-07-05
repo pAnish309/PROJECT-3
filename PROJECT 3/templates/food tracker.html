@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Daily Food Tracker - NutriGuide</title>
+  <style>
+    body {
+      background: #f7fbf9;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 500px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.09);
+      padding: 2em;
+    }
+    h1 {
+      color: #328d5c;
+      text-align: center;
+      margin-bottom: 1em;
+    }
+    form {
+      display: flex;
+      gap: 1em;
+      margin-bottom: 2em;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    input[type="text"], input[type="number"] {
+      padding: 0.7em;
+      border: 1px solid #c6e2d1;
+      border-radius: 5px;
+      font-size: 1em;
+      width: 50%;
+    }
+    button {
+      background: #328d5c;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      padding: 0.8em 1.5em;
+      font-size: 1em;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 6px;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #266a39;
+    }
+    .tracker-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1em;
+    }
+    .tracker-table th, .tracker-table td {
+      padding: 0.7em;
+      border: 1px solid #d7f5e7;
+      text-align: left;
+    }
+    .tracker-table th {
+      background: #328d5c;
+      color: #fff;
+    }
+    .tracker-table tr:nth-child(even) {
+      background: #f2f7f3;
+    }
+    .tracker-table tr:nth-child(odd) {
+      background: #e7faef;
+    }
+    .totals {
+      font-size: 1.12em;
+      text-align: right;
+      color: #266a39;
+      margin-top: 1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Daily Food Tracker</h1>
+    <form id="foodForm" onsubmit="addFood(event)">
+      <input type="text" id="foodName" placeholder="Food name (e.g., Banana)" required>
+      <input type="number" id="foodCalories" placeholder="Calories" min="0" required>
+      <button type="submit">Add</button>
+    </form>
+    <table class="tracker-table" id="foodTable">
+      <thead>
+        <tr>
+          <th>Food</th>
+          <th>Calories</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Food items will appear here -->
+      </tbody>
+    </table>
+    <div class="totals">
+      Total Calories: <span id="totalCalories">0</span>
+    </div>
+  </div>
+  <script>
+    let foods = [];
+    function addFood(event) {
+      event.preventDefault();
+      const name = document.getElementById('foodName').value.trim();
+      const calories = parseInt(document.getElementById('foodCalories').value.trim());
+      if (!name || isNaN(calories) || calories < 0) return;
+      foods.push({name, calories});
+      document.getElementById('foodName').value = '';
+      document.getElementById('foodCalories').value = '';
+      renderFoods();
+    }
+    function renderFoods() {
+      const tableBody = document.getElementById('foodTable').querySelector('tbody');
+      tableBody.innerHTML = '';
+      let total = 0;
+      foods.forEach((food, idx) => {
+        total += food.calories;
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${food.name}</td>
+          <td>${food.calories}</td>
+          <td><button onclick="removeFood(${idx})" style="background:#e57373;border:none;border-radius:4px;padding:3px 8px;color:#fff;font-size:0.9em;cursor:pointer;">Delete</button></td>
+        `;
+        tableBody.appendChild(row);
+      });
+      document.getElementById('totalCalories').textContent = total;
+    }
+    function removeFood(idx) {
+      foods.splice(idx, 1);
+      renderFoods();
+    }
+  </script>
+</body>
+</html>

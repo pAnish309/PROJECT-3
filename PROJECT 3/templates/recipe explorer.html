@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nutriguide - Recipe Explorer</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+      color: #333;
+    }
+
+    .feature-section {
+      max-width: 1200px;
+      margin: 50px auto;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .feature-section h1 {
+      font-size: 2.5rem;
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+
+    .feature-section p {
+      font-size: 1.1rem;
+      color: #555;
+      margin-bottom: 40px;
+    }
+
+    .recipes-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      padding: 0 10px;
+    }
+
+    .recipe-card {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .recipe-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+    }
+
+    .recipe-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .recipe-content {
+      padding: 20px;
+    }
+
+    .recipe-content h3 {
+      font-size: 1.3rem;
+      color: #1abc9c;
+      margin-bottom: 10px;
+    }
+
+    .recipe-content p {
+      font-size: 0.95rem;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    .explore-btn {
+      display: inline-block;
+      margin-top: 25px;
+      background: #1abc9c;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s ease;
+    }
+
+    .explore-btn:hover {
+      background: #16a085;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <section class="feature-section">
+    <h1>Recipe Explorer</h1>
+    <p>Discover healthy and delicious recipes tailored to your nutritional goals! Explore new cuisines, ingredients, and cooking ideas that make healthy eating exciting and fun.</p>
+
+    <div class="recipes-container">
+      <div class="recipe-card">
+        <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2" alt="Salad">
+        <div class="recipe-content">
+          <h3>Fresh Green Salad</h3>
+          <p>A refreshing mix of greens, fruits, and nuts for a perfect light meal.</p>
+        </div>
+      </div>
+
+      <div class="recipe-card">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836" alt="Smoothie">
+        <div class="recipe-content">
+          <h3>Energy Smoothie</h3>
+          <p>Boost your mornings with this nutrient-packed smoothie full of flavor.</p>
+        </div>
+      </div>
+
+      <div class="recipe-card">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836" alt="Avocado Toast">
+        <div class="recipe-content">
+          <h3>Avocado Toast</h3>
+          <p>Whole grain bread topped with creamy avocado and healthy toppings.</p>
+        </div>
+      </div>
+    </div>
+
+    
+  </section>
+
+</body>
+</html>

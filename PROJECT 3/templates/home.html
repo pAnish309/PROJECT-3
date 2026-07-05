@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nutriguide - Your Personal Nutrition & Food Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        a { text-decoration: none; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            color: white;
+            font-weight: 500;
+            transition: opacity .3s;
+        }
+        .nav-links a:hover { opacity: 0.8; }
+
+        .hero {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+        .cta-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            border: none;
+        }
+
+        .features {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+        .features h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+            gap: 2rem;
+        }
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: .3s;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        footer {
+            background: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo"><span>🥗</span><span>Nutriguide</span></div>
+
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/features">Features</a></li>
+                <li><a href="/search">Search</a></li>
+                <li><a href="/about">About</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Welcome to Nutriguide</h1>
+        <p>Your personal companion for nutrition insights, meal planning, and healthy eating.</p>
+        <a href="/login"><button class="cta-button">Get Started</button></a>
+    </section>
+
+    <section class="features">
+        <h2>Why Choose Nutriguide?</h2>
+
+        <div class="features-grid">
+
+            <a href="/search"><div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3>Food Search</h3>
+                <p>Search thousands of foods with detailed nutrition info.</p>
+            </div></a>
+
+            <a href="/nutrition-analysis"><div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Nutrition Analysis</h3>
+                <p>Track your nutrition patterns and daily intake.</p>
+            </div></a>
+
+            <a href="/personalized-goals"><div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Personalized Goals</h3>
+                <p>Set your nutrition & health goals.</p>
+            </div></a>
+
+            <a href="/meal-planning"><div class="feature-card">
+                <div class="feature-icon">🍽</div>
+                <h3>Meal Planning</h3>
+                <p>Create customized meal plans.</p>
+            </div></a>
+
+            <a href="/smart-recommendations"><div class="feature-card">
+                <div class="feature-icon">💡</div>
+                <h3>Smart Recommendations</h3>
+                <p>AI-powered smart food suggestions.</p>
+            </div></a>
+
+            <a href="/easy-to-use"><div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Easy to Use</h3>
+                <p>Clean and simple user experience.</p>
+            </div></a>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Nutriguide. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>

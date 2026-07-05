@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Meal Planner</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f8fb;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #4CAF50;
+      color: white;
+      text-align: center;
+      padding: 1.5rem 0;
+    }
+    .container {
+      max-width: 800px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    select, button {
+      padding: 10px;
+      font-size: 1rem;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #45a049;
+    }
+
+    .meal-plan {
+      margin-top: 2rem;
+    }
+
+    .day {
+      border-bottom: 1px solid #eee;
+      padding: 1rem 0;
+    }
+
+    h3 {
+      color: #4CAF50;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      color: #777;
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Smart Meal Planner</h1>
+    <p>Generate your weekly meal plan based on your diet type</p>
+  </header>
+
+  <div class="container">
+    <label for="dietType">Select Your Diet Type:</label>
+    <select id="dietType">
+      <option value="balanced">Balanced</option>
+      <option value="keto">Keto</option>
+      <option value="vegan">Vegan</option>
+      <option value="vegetarian">Vegetarian</option>
+      <option value="paleo">Paleo</option>
+    </select>
+
+    <button id="generateBtn">Generate Meal Plan</button>
+
+    <div class="meal-plan" id="mealPlan"></div>
+  </div>
+
+  <footer>
+    &copy; 2025 HealthyEats | Designed by You
+  </footer>
+
+  <script>
+    const mealData = {
+      balanced: {
+        breakfast: ["Oatmeal with fruits", "Greek yogurt and honey", "Whole grain toast with eggs"],
+        lunch: ["Grilled chicken with veggies", "Quinoa salad", "Turkey wrap"],
+        dinner: ["Salmon with brown rice", "Stir-fried tofu and broccoli", "Beef and veggie bowl"]
+      },
+      keto: {
+        breakfast: ["Scrambled eggs with avocado", "Keto pancakes", "Cheese omelette"],
+        lunch: ["Chicken Caesar salad", "Zucchini noodles with pesto", "Grilled salmon with asparagus"],
+        dinner: ["Steak with mushrooms", "Cauliflower rice stir-fry", "Keto taco bowl"]
+      },
+      vegan: {
+        breakfast: ["Smoothie bowl", "Avocado toast", "Chia pudding"],
+        lunch: ["Lentil soup", "Vegan burrito bowl", "Quinoa and chickpea salad"],
+        dinner: ["Tofu stir-fry", "Vegan curry", "Stuffed bell peppers"]
+      },
+      vegetarian: {
+        breakfast: ["Fruit and yogurt parfait", "Veggie omelette", "Pancakes with maple syrup"],
+        lunch: ["Caprese salad", "Veggie wrap", "Pasta primavera"],
+        dinner: ["Vegetable lasagna", "Paneer curry", "Mushroom risotto"]
+      },
+      paleo: {
+        breakfast: ["Egg muffins", "Banana almond pancakes", "Sweet potato hash"],
+        lunch: ["Grilled chicken salad", "Shrimp lettuce wraps", "Turkey meatballs"],
+        dinner: ["Grilled steak and veggies", "Salmon with roasted potatoes", "Chicken stir-fry"]
+      }
+    };
+
+    const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+    document.getElementById("generateBtn").addEventListener("click", () => {
+      const diet = document.getElementById("dietType").value;
+      const planContainer = document.getElementById("mealPlan");
+      planContainer.innerHTML = "";
+
+      days.forEach(day => {
+        const breakfast = randomMeal(mealData[diet].breakfast);
+        const lunch = randomMeal(mealData[diet].lunch);
+        const dinner = randomMeal(mealData[diet].dinner);
+
+        const dayDiv = document.createElement("div");
+        dayDiv.classList.add("day");
+        dayDiv.innerHTML = `
+          <h3>${day}</h3>
+          <p><strong>Breakfast:</strong> ${breakfast}</p>
+          <p><strong>Lunch:</strong> ${lunch}</p>
+          <p><strong>Dinner:</strong> ${dinner}</p>
+        `;
+        planContainer.appendChild(dayDiv);
+      });
+    });
+
+    function randomMeal(meals) {
+      return meals[Math.floor(Math.random() * meals.length)];
+    }
+  </script>
+</body>
+</html>

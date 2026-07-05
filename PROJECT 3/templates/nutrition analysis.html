@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Nutrition Analysis - NutriGuide</title>
+  <style>
+    body {
+      background: #f8fafc;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 480px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.11);
+      padding: 2em;
+    }
+    h1 {
+      color: #399350;
+      text-align: center;
+      margin-bottom: 1em;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1em;
+    }
+    input[type="text"] {
+      padding: 0.7em;
+      font-size: 1em;
+      border: 1px solid #a0a0a0;
+      border-radius: 6px;
+    }
+    button {
+      background: #399350;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.8em;
+      font-size: 1em;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 1em;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #266a39;
+    }
+    .result-box {
+      background: #f0f8f2;
+      border-radius: 8px;
+      margin-top: 2em;
+      padding: 1.2em;
+      font-size: 1em;
+      color: #24502d;
+    }
+    .nutrient-table {
+      width: 100%;
+      margin-top: 1em;
+      border-collapse: collapse;
+    }
+    .nutrient-table th, .nutrient-table td {
+      padding: 0.6em;
+      border: 1px solid #d7e9dd;
+      text-align: left;
+    }
+    .nutrient-table th {
+      background: #399350;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Nutrition Analysis</h1>
+    <form id="nutritionForm" onsubmit="analyzeNutrition(event)">
+      <input type="text" id="foodInput" placeholder="Enter food name (e.g., Apple)" required>
+      <button type="submit">Analyze</button>
+    </form>
+    <div class="result-box" id="resultBox" style="display:none;">
+      <div><strong>Food:</strong> <span id="foodName"></span></div>
+      <table class="nutrient-table" id="nutrientTable">
+        <tr><th>Nutrient</th><th>Amount</th></tr>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    // Simple nutrition lookup - expand with real data or API
+    const nutritionDB = {
+      "apple": {
+        "Calories": "52 kcal",
+        "Protein": "0.3 g",
+        "Carbohydrates": "14 g",
+        "Fiber": "2.4 g",
+        "Fat": "0.2 g"
+      },
+      "banana": {
+        "Calories": "96 kcal",
+        "Protein": "1.3 g",
+        "Carbohydrates": "27 g",
+        "Fiber": "2.6 g",
+        "Fat": "0.3 g"
+      },
+      "egg": {
+        "Calories": "68 kcal",
+        "Protein": "6.3 g",
+        "Carbohydrates": "0.6 g",
+        "Fiber": "0 g",
+        "Fat": "4.8 g"
+      },
+      "watermelon": {
+        "Calories": "300 kcal",
+        "Protein": "6 g",
+        "Carbohydrates": "76 g",
+        "Fiber": "4 g",
+        "Fat": "2 g"
+      },
+      "broccoli": {
+        "Calories": "55 kcal",
+        "Protein": "3.7 g",
+        "Carbohydrates": "11 g",
+        "Fiber": "3.8 g",
+        "Fat": "0.6 g"
+      },
+      "chicken breast": {
+        "Calories": "165 kcal",
+        "Protein": "31 g",
+        "Carbohydrates": "0 g",
+        "Fiber": "0 g",
+        "Fat": "3.6 g"
+      },
+      "rice": {
+        "Calories": "130 kcal",
+        "Protein": "2.7 g",
+        "Carbohydrates": "28 g",
+        "Fiber": "0.4 g",
+        "Fat": "0.3 g"
+      },
+      "almonds": {
+        "Calories": "579 kcal",
+        "Protein": "21 g",
+        "Carbohydrates": "22 g",
+        "Fiber": "12 g",
+        "Fat": "50 g"
+      },
+      "spinach": {
+        "Calories": "23 kcal",
+        "Protein": "2.9 g",
+        "Carbohydrates": "3.6 g",
+        "Fiber": "2.2 g",
+        "Fat": "0.4 g"
+      },
+      "oatmeal": {
+        "Calories": "68 kcal",
+        "Protein": "2.4 g",
+        "Carbohydrates": "12 g",
+        "Fiber": "1.7 g",
+        "Fat": "1.4 g"
+      },
+      "carrot": {
+        "Calories": "41 kcal",
+        "Protein": "0.9 g",
+        "Carbohydrates": "10 g",
+        "Fiber": "2.8 g",
+        "Fat": "0.2 g"
+      },
+      "cheese": {
+        "Calories": "402 kcal",
+        "Protein": "25 g",
+        "Carbohydrates": "1.3 g",
+        "Fiber": "0 g",
+        "Fat": "33 g"
+      },
+      "tomato": {
+        "Calories": "18 kcal",
+        "Protein": "0.9 g",
+        "Carbohydrates": "3.9 g",
+        "Fiber": "1.2 g",
+        "Fat": "0.2 g"
+      },
+      "potato": {
+        "Calories": "77 kcal",
+        "Protein": "2 g",
+        "Carbohydrates": "17 g",
+        "Fiber": "2.2 g",
+        "Fat": "0.1 g"
+      },
+      "grape": {
+        "Calories": "69 kcal",
+        "Protein": "0.7 g",
+        "Carbohydrates": "18 g",
+        "Fiber": "0.9 g",
+        "Fat": "0.2 g"
+      },
+      "strawberry": {
+        "Calories": "32 kcal",
+        "Protein": "0.7 g",
+        "Carbohydrates": "7.7 g",
+        "Fiber": "2 g",
+        "Fat": "0.3 g"
+      },
+
+      "dragon fruit": {
+        "Calories": "60 kcal",
+        "Protein": "1.2 g",
+        "Carbohydrates": "13 g",
+        "Fiber": "3 g",
+        "Fat": "0.4 g"
+      },
+      "kiwi": {
+        "Calories": "61 kcal",
+        "Protein": "1.1 g",
+        "Carbohydrates": "15 g",
+        "Fiber": "2.1 g",
+        "Fat": "0.5 g"
+      },
+      "mango": {
+        "Calories": "60 kcal",
+        "Protein": "0.8 g",
+        "Carbohydrates": "15 g",
+        "Fiber": "1.6 g",
+        "Fat": "0.4 g"
+      }
+    };
+
+    function analyzeNutrition(event) {
+      event.preventDefault();
+      const food = document.getElementById('foodInput').value.trim().toLowerCase();
+      const resultBox = document.getElementById('resultBox');
+      const foodNameSpan = document.getElementById('foodName');
+      const nutrientTable = document.getElementById('nutrientTable');
+
+      if (nutritionDB[food]) {
+        foodNameSpan.textContent = food.charAt(0).toUpperCase() + food.slice(1);
+        // Clear previous rows except the header
+        nutrientTable.innerHTML = "<tr><th>Nutrient</th><th>Amount</th></tr>";
+        for (const [nutrient, value] of Object.entries(nutritionDB[food])) {
+          let row = nutrientTable.insertRow();
+          row.insertCell(0).textContent = nutrient;
+          row.insertCell(1).textContent = value;
+        }
+        resultBox.style.display = "block";
+      } else {
+        resultBox.style.display = "block";
+        foodNameSpan.textContent = "Unknown";
+        nutrientTable.innerHTML = "<tr><th>Nutrient</th><th>Amount</th></tr><tr><td colspan='2'>Nutritional info not found. Try 'apple', 'banana', or 'egg'.</td></tr>";
+      }
+    }
+  </script>
+</body>
+</html>
